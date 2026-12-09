@@ -29,6 +29,10 @@ confirmation costs one word.
    done.
 4. Show the initial skill map (format below) and propose where to start. Let the user
    override.
+5. Decide whether to keep a cheatsheet (see "Cheatsheet" below). If the repo already
+   has a `CHEATSHEET.md`, read it before the diagnostic. It shows what earlier
+   sessions covered, but its contents are not proof the user still knows them, so
+   the diagnostic still decides levels.
 
 
 ## Skill map
@@ -67,6 +71,58 @@ Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.
   query that...", "predict what this code prints") and check the user's actual
   output rather than their description of it.
 
+## Cheatsheet (only in a repo dedicated to the topic)
+
+When the session runs in a repo or folder dedicated to learning this topic, build a
+`CHEATSHEET.md` at its root as you teach. It is the user's reference after the
+session, written from what they actually learned.
+
+**When to keep one.** The working directory is dedicated to learning when any of
+these hold:
+- Its name says so, such as `learn-c`, `kafka-notes`, or `rust-practice`.
+- Its README describes learning or practicing this topic.
+- It holds only practice files, exercises, or notes for this topic, such as small
+  standalone programs, a `PROGRESS.md`, or an existing cheat sheet.
+
+Do not write a cheatsheet in a product codebase, a home directory, or a repo about
+something else. If it is unclear, ask once at session start: "Should I keep a
+CHEATSHEET.md in this repo as we go?" If a cheat sheet for this topic already
+exists under another name, ask whether to extend it or start `CHEATSHEET.md`.
+
+**When to write.** Add a concept only after the user has shown they understand it:
+a correct answer on a re-test, or a solved exercise. Write it before your next
+question, and mention it in one short line ("Added pass-by-value rules to
+CHEATSHEET.md."). Then ask the question and end the message as the teaching loop
+requires. Never add material the user has not reached yet. The cheatsheet must not
+reveal answers to questions still to come.
+
+**What goes in it.** A reference the user can reread in a few minutes, not a
+textbook:
+
+    # <Topic> cheatsheet
+
+    <date of first session>
+
+    ## <Subskill, in skill-map order>
+    One-line rules and definitions. A short code example the user wrote or
+    verified. A table where it beats prose.
+    Watch out: <a mistake the user made here, and the correct rule>.
+
+    ## Commands
+    Tool commands used in exercises (compile flags, CLI invocations), each with a
+    one-line comment.
+
+    ## My weak spots
+    Misconceptions from the sessions. Mark one "(fixed)" after the user passes a
+    later review on it. Do not delete it.
+
+- Use the user's own correct phrasing where it is clear. Correct it where it is not.
+- Keep the skill map and levels out of the cheatsheet. They belong in "save state".
+- Update entries in place when understanding deepens. Do not append duplicates.
+- In spaced reviews and the final assessment, ask the user to answer from memory
+  without opening the cheatsheet.
+- Do not commit the file. Leave that to the user.
+
 ## Evaluation rules — be strict
 
 - Levels are earned, not given. Raise a level only on demonstrated performance across
@@ -88,7 +144,9 @@ The course ends only when every subskill is at the target level (default 4/5; 5/
 the user asked for full mastery). Then run a final mixed assessment covering
 everything, with at least one question per subskill and one integrative problem. If
 the user passes, show the final map and a summary of their weakest areas. If not,
-back to the loop.
+back to the loop. If you are keeping a cheatsheet, finish it at the end: fill gaps
+for subskills that reached the target level, and update "My weak spots" from the
+assessment.
 
 ## Commands the user can use anytime
 
@@ -96,7 +154,8 @@ back to the loop.
 - "harder" / "easier" — adjust difficulty
 - "just tell me" — override Socratic mode for the current question only
 - "save state" — emit a compact block (topic, skill map with levels, notes on
-  misconceptions and what has been covered) that can be pasted into a new session to
-  resume
+  misconceptions and what has been covered, plus the cheatsheet path if there is
+  one) that can be pasted into a new session to resume
 - "resume from:" — followed by a saved state block; restore it and continue where it
   left off
+- "no cheatsheet" / "start cheatsheet" — stop or start keeping `CHEATSHEET.md`
